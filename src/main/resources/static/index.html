@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Employee Directory</h1>
+        </header>
+
+        <!-- Summary Stats -->
+        <div class="summary-bar">
+            <div class="summary-item">Total Employees: <strong id="stat-total">0</strong></div>
+            <div class="summary-item">Average Salary: <strong id="stat-avg-salary">$0.00</strong></div>
+            <div class="summary-item">Top Department: <strong id="stat-top-dept">N/A</strong></div>
+        </div>
+
+        <!-- Form Card (Add/Edit) -->
+        <div class="form-card">
+            <h3 id="form-title" style="margin-bottom: 15px;">Add New Employee</h3>
+            <form id="employee-form" novalidate>
+                <input type="hidden" id="emp-id">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="emp-name">Full Name</label>
+                        <input type="text" id="emp-name" class="form-control" placeholder="Jane Doe" required>
+                        <div class="error-msg" id="err-name">Name is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="emp-email">Email Address</label>
+                        <input type="email" id="emp-email" class="form-control" placeholder="jane.doe@example.com" required>
+                        <div class="error-msg" id="err-email">Valid email is required.</div>
+                    </div>
+                </div>
+
+                <div class="form-row" style="margin-top: 10px;">
+                    <div class="form-group">
+                        <label for="emp-department">Department</label>
+                        <input type="text" id="emp-department" class="form-control" placeholder="Engineering" required>
+                        <div class="error-msg" id="err-department">Department is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="emp-salary">Annual Salary ($)</label>
+                        <input type="number" id="emp-salary" class="form-control" placeholder="85000" min="1" step="any" required>
+                        <div class="error-msg" id="err-salary">Salary must be positive.</div>
+                    </div>
+                </div>
+
+                <div class="form-actions" style="margin-top: 15px;">
+                    <button type="button" class="btn" id="form-clear-btn">Clear</button>
+                    <button type="submit" class="btn btn-primary" id="form-submit-btn">Save Employee</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Search input -->
+        <input type="text" class="search-bar" id="search-bar" placeholder="Search by name, email, or department...">
+
+        <!-- Loading State -->
+        <div id="loading-state" class="loading" style="display: none;">Loading employee records...</div>
+
+        <!-- Employee Table -->
+        <table id="employee-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Salary</th>
+                    <th style="width: 150px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="employee-table-body">
+                <!-- Data will be loaded dynamically -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
