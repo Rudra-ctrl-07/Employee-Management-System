@@ -34,3 +34,4 @@ target/
 
 ### Environment ###
 .env
+.mvn-dist/
